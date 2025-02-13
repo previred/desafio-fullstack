@@ -1,0 +1,161 @@
+openapi: 3.0.1
+info:
+  title: API de Usuarios
+  description: API para gestionar usuarios en el sistema.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/adminusuario
+    description: Servidor local
+paths:
+  /usuario:
+    post:
+      summary: Crear un nuevo usuario
+      description: Este endpoint permite registrar un nuevo usuario en el sistema.
+      operationId: createUsuario
+      tags:
+        - Usuarios
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                nombres:
+                  type: string
+                apellidos:
+                  type: string
+                rut:
+                  type: integer
+                dv:
+                  type: string
+                fechaNacimiento:
+                  type: string
+                  format: date-time
+                correoElectronico:
+                  type: string
+                contrasena:
+                  type: string
+      responses:
+        "200":
+          description: Usuario creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsuarioDto"
+    put:
+      summary: Editar un usuario
+      description: Este endpoint permite editar un usuario ya creado en el sistema.
+      operationId: updateUsuario
+      tags:
+        - Usuarios
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                nombres:
+                  type: string
+                apellidos:
+                  type: string
+                rut:
+                  type: integer
+                dv:
+                  type: string
+                fechaNacimiento:
+                  type: string
+                  format: date-time
+                correoElectronico:
+                  type: string
+                contrasena:
+                  type: string
+      responses:
+        "200":
+          description: Usuario actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsuarioDto"
+        "404":
+          description: Usuario no encontrado
+  /usuario/{id}:
+    get:
+      summary: Obtener un usuario por ID
+      description: Este endpoint permite obtener un usuario por su ID.
+      operationId: getUsuarioByID
+      tags:
+        - Usuarios
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsuarioDto"
+        "404":
+          description: Usuario no encontrado
+    delete:
+      summary: Eliminar un usuario por ID
+      description: Este endpoint permite eliminar un usuario por su ID.
+      operationId: deleteUsuarioById
+      tags:
+        - Usuarios
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Usuario eliminado exitosamente
+        "404":
+          description: Usuario no encontrado
+  /usuario/list:
+    get:
+      summary: Obtener lista de usuarios
+      description: Este endpoint permite obtener una lista de todos los usuarios creados en el sistema.
+      operationId: getListUsuario
+      tags:
+        - Usuarios
+      responses:
+        "200":
+          description: Lista de usuarios obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UsuarioDto"
+components:
+  schemas:
+    UsuarioDto:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombres:
+          type: string
+        apellidos:
+          type: string
+        rut:
+          type: integer
+        dv:
+          type: string
+        fechaNacimiento:
+          type: string
+          format: date-time
+        correoElectronico:
+          type: string
+        contrasena:
+          type: string
