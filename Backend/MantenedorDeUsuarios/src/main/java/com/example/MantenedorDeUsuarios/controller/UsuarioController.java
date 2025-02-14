@@ -22,6 +22,7 @@ import java.util.Optional;
 @RestController
 @RequestMapping("/api/v1/usuarios")
 @Tag(name = "Usuarios", description = "API para la gestión de usuarios")
+@CrossOrigin(origins = "*")
 public class UsuarioController {
 
     @Autowired
