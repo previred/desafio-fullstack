@@ -1,0 +1,196 @@
+openapi: 3.1.0
+info:
+  title: User CRUD API - Prueba Técnica
+  description: API de gestión de usuarios.
+  contact:
+    name: Vicente Muñoz
+    url: https://www.vicente-munoz.cl
+    email: sudo@vicente-munoz.cl
+  license:
+    name: MIT License
+    url: https://opensource.org/licenses/MIT
+  version: 1.0.0
+servers:
+- url: http://localhost:8080
+  description: Generated server url
+paths:
+  /api/users/{id}:
+    get:
+      tags:
+      - user-controller
+      summary: Obtener un usuario por ID
+      operationId: getUserById
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserDto"
+    put:
+      tags:
+      - user-controller
+      summary: Actualizar un usuario existente
+      operationId: updateUser
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdateDto"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserDto"
+    delete:
+      tags:
+      - user-controller
+      summary: Eliminar un usuario por ID
+      operationId: deleteUser
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: OK
+  /api/users:
+    get:
+      tags:
+      - user-controller
+      summary: Obtener todos los usuarios
+      operationId: getAllUsers
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/UserDto"
+    post:
+      tags:
+      - user-controller
+      summary: Crear un nuevo usuario
+      operationId: createUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCreateDto"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/UserDto"
+components:
+  schemas:
+    UserUpdateDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombres:
+          type: string
+        apellidos:
+          type: string
+        rut:
+          type: integer
+          format: int64
+          maximum: 99999999
+          minimum: 1000000
+        dv:
+          type: string
+          pattern: "^[0-9Kk]$"
+        fechaNacimiento:
+          type: string
+          format: date-time
+        correoElectronico:
+          type: string
+      required:
+      - apellidos
+      - correoElectronico
+      - dv
+      - fechaNacimiento
+      - nombres
+      - rut
+    UserDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombres:
+          type: string
+        apellidos:
+          type: string
+        rut:
+          type: integer
+          format: int64
+        dv:
+          type: string
+        fechaNacimiento:
+          type: string
+          format: date-time
+        correoElectronico:
+          type: string
+    UserCreateDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombres:
+          type: string
+        apellidos:
+          type: string
+        rut:
+          type: integer
+          format: int64
+          maximum: 99999999
+          minimum: 1000000
+        dv:
+          type: string
+          pattern: "^[0-9Kk]$"
+        fechaNacimiento:
+          type: string
+          format: date-time
+        correoElectronico:
+          type: string
+        contrasena:
+          type: string
+          maxLength: 2147483647
+          minLength: 6
+      required:
+      - apellidos
+      - contrasena
+      - correoElectronico
+      - dv
+      - fechaNacimiento
+      - nombres
+      - rut
