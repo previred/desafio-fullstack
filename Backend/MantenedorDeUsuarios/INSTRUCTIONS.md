@@ -44,21 +44,32 @@ server.port=8080
 logging.level.org.springframework=INFO
 logging.level.com.ejemplo.mantenedordeusuarios=DEBUG
 
-### Ejecutar con Docker en local
+
+### Ejecutar tests unitarios
+Acceder a la carpeta del Backend en /Backend/MantenedorDeUsuarios y ejecutar:
+
+```
+mvn test
+```
+
+
+### Levantar Backend con Docker en local
 
 Se requiere tener instalado docker (tutorial):  
 
-Hacer build de la imagen
+Hacer build de la imagen:
 
 ```
 docker build -t mantenedor-de-usuarios .
 ```
 
-Ejecutar imagen
+Ejecutar imagen:
 
 ```
 docker run -p 8080:8080 mantenedor-de-usuarios
 ```
+
+Con eso el backend quedará ecuchando en el puerto 8080.
 
 
 ### Ver Swagger 
