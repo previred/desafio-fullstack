@@ -5,6 +5,7 @@ import { createUser, updateUser } from '../services/user-service';
 import { Modal, Button } from 'react-bootstrap';
 import { validate } from 'rut.js';
 import moment from 'moment';
+import ResultModal from './ResultModal';
 
 interface UserFormProps {
   user?: any;
@@ -14,6 +15,9 @@ interface UserFormProps {
 
 const UserForm: React.FC<UserFormProps> = ({ user, onSave, onCancel }) => {
   const [showModal, setShowModal] = useState(false);
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [titleModal, setTitleModal] = useState('');
 
   const formik = useFormik({
     initialValues: {
@@ -37,12 +41,21 @@ const UserForm: React.FC<UserFormProps> = ({ user, onSave, onCancel }) => {
       contrasena: Yup.string().required('Contraseña es requerido').max(20, 'Contraseña no puede tener más de 20 caracteres').min(8, 'Contraseña no puede tener menos de 8 caracteres'),
     }),
     onSubmit: async (values) => {
-      if (user?.id) {
-        await updateUser(user.id, values);
-      } else {
-        await createUser(values);
+      try {
+        if (user?.id) {
+          await updateUser(user.id, values);
+          setErrorMessage('Usuario Actualizado OK');
+        } else {
+          await createUser(values);
+          setErrorMessage('Usuario Creado OK');
+        }
+        setTitleModal('Operación Exitosa');
+        setShowErrorModal(true);
+      } catch (error) {
+        setTitleModal('Error');
+        setErrorMessage((error as any)?.response?.data?.message || 'Error desconocido');
+        setShowErrorModal(true);
       }
-      onSave();
     },
   });
 
@@ -213,6 +226,18 @@ const UserForm: React.FC<UserFormProps> = ({ user, onSave, onCancel }) => {
           </Button>
         </Modal.Footer>
       </Modal>
+
+      <ResultModal
+        show={showErrorModal}
+        onHide={() => {
+          if (errorMessage === 'Usuario Actualizado OK' || errorMessage === 'Usuario Creado OK') {
+            onSave();
+          }
+          setShowErrorModal(false);
+        }}
+        message={errorMessage}
+        title={titleModal}
+      />
     </>
   );
 };

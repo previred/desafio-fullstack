@@ -3,6 +3,7 @@ import { deleteUser, getUsers, updateUser } from '../services/user-service';
 import { format } from 'rut.js';
 import { Button, Modal } from 'react-bootstrap';
 import moment from 'moment';
+import ResultModal from './ResultModal';
 
 interface UserListProps {
   updateList: boolean;
@@ -17,6 +18,9 @@ const UserList: React.FC<UserListProps> = ({ updateList, onEditUser }) => {
     nombres: '',
     apellidos: '',
   });
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [titleModal, setTitleModal] = useState('');
 
   useEffect(() => {
     obtenerUsuarios();
@@ -28,7 +32,15 @@ const UserList: React.FC<UserListProps> = ({ updateList, onEditUser }) => {
   };
 
   const handleEliminar = async (id: number) => {
-    await deleteUser(id);
+    try {
+      await deleteUser(id);
+      setTitleModal('Operación Exitosa');
+      setErrorMessage('Usuario Eliminado OK');
+    } catch (error) {
+      setTitleModal('Error');
+      setErrorMessage((error as any)?.response?.data?.message || 'Error desconocido');
+    }
+    setShowErrorModal(true);
     obtenerUsuarios();
     setShowModal(false);
   };
@@ -85,6 +97,12 @@ const UserList: React.FC<UserListProps> = ({ updateList, onEditUser }) => {
           </Button>
         </Modal.Footer>
       </Modal>
+      <ResultModal
+        show={showErrorModal}
+        onHide={() => setShowErrorModal(false)}
+        message={errorMessage}
+        title={titleModal}
+      />
     </div>
   );
 };

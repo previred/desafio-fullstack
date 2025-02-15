@@ -6,9 +6,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
-	// FInd by rut
 	Usuario findByRut(Long rut);
 
-	// Find by email
 	Usuario findByCorreoElectronico(String correoElectronico);
 }

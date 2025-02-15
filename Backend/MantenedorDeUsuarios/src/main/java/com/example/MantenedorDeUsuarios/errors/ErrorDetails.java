@@ -23,7 +23,6 @@ public class ErrorDetails {
         this.details = details;
     }
 
-    // Getters y Setters
     public Date getTimestamp() {
         return timestamp;
     }

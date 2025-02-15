@@ -43,8 +43,6 @@ public class UsuarioDTO {
 	@Size(min = 8, max = 50, message = "El campo contrasena debe tener entre 8 y 50 caracteres")
     private String contrasena;
 
-    // Getters and Setters
-
     public Long getId() {
         return id;
     }

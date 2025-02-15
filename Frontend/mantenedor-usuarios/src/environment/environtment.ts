@@ -1,4 +1,4 @@
 export const environment = {
      production: false,
-     apiBaseUrl: 'http://127.0.0.1:8080/api/v1/usuarios',
+     apiBaseUrl: 'https://mantenedor-de-usuarios-393032702357.us-east1.run.app/api/v1/usuarios',
 };

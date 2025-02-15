@@ -17,26 +17,22 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorDetails> handleValidationException(MethodArgumentNotValidException ex, WebRequest request) {
-        // Verificar si hay errores antes de intentar acceder a ellos
         String errorMessage = "Error de validación desconocido";
         if (!ex.getBindingResult().getFieldErrors().isEmpty()) {
             FieldError fieldError = ex.getBindingResult().getFieldErrors().get(0);
             errorMessage = fieldError.getDefaultMessage();
         }
 
-        // Construir el mensaje de error limpio
         ErrorDetails errorDetails = new ErrorDetails(new Date(), errorMessage, request.getDescription(false));
         return new ResponseEntity<>(errorDetails, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorDetails> handleDataIntegrityViolationException(DataIntegrityViolationException ex, WebRequest request) {
-        // Construir el mensaje de error limpio
         ErrorDetails errorDetails = new ErrorDetails(new Date(), ex.getMessage(), request.getDescription(false));
         return new ResponseEntity<>(errorDetails, HttpStatus.CONFLICT);
     }
 
-    // Manejo de otras excepciones
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDetails> handleGlobalException(Exception ex, WebRequest request) {
         ErrorDetails errorDetails = new ErrorDetails(new Date(), "Server Error", ex.getMessage(), request.getDescription(false));
