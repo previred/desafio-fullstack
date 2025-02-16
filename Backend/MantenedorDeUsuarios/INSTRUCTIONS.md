@@ -1,14 +1,27 @@
-# Mantenedor de Usuarios
+# Mantenedor de Usuarios FullStack
 
-Mantenedor de Usuarios es una aplicación Spring Boot que permite gestionar usuarios. Utiliza Java 17 y Spring Boot 3.4.2.
+Mantenedor de Usuarios es una aplicación con el Backend hecho en Spring Boot y Frontend con ReactJS que permite gestionar usuarios. Utiliza Java 17 y Spring Boot 3.4.2 y ReactJS 19.0.0.
+<br>
+
+## Backend (Cloud Run GCP) y Frontend (Cloudfront AWS) desplegados en:
+Swagger UI: https://mantenedor-de-usuarios-393032702357.us-east1.run.app/swagger-ui/index.html
+
+Open API: https://mantenedor-de-usuarios-393032702357.us-east1.run.app/v3/api-docs
+
+URL WEB: https://dmsvvl8123uk7.cloudfront.net/
+<br>
 
 ## Requisitos
 
 - Java 17
 - Maven
 - Docker
+- NodeJS v18
+- Npm
 
 ## Configuración del proyecto
+
+### BACKEND
 
 ### Dependencias
 
@@ -38,22 +51,48 @@ spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.H2Dialect
 spring.jpa.properties.hibernate.transaction.coordinator_class=jdbc
 ```
+<br>
 
-# Configuración de la API
+### Configuración de la API
+```
 server.port=8080
 logging.level.org.springframework=INFO
 logging.level.com.ejemplo.mantenedordeusuarios=DEBUG
-
+```
+<br>
 
 ### Ejecutar tests unitarios
 Acceder a la carpeta del Backend en /Backend/MantenedorDeUsuarios y ejecutar:
-
 ```
 mvn test
 ```
+<br>
 
+### Levantar Backend con Docker para ambiente desarrollo
 
-### Levantar Backend con Docker en local
+Se requiere tener instalado docker (tutorial https://docs.docker.com/engine/install/):  
+
+Hacer build de la imagen:
+
+```
+docker build -t mantenedor-de-usuarios .
+```
+<br>
+
+Ejecutar imagen:
+
+```
+docker run -p 8080:8080 mantenedor-de-usuarios
+```
+
+<br>
+Con eso el backend quedará levantado en el puerto 8080.
+
+Para un ambiente productivo se recomienda cargar la imagen creada en algún registry como docker registry u otro según corresponda.
+
+<br>
+
+### Levantar Backend con Docker para ambiente prod:
 
 Se requiere tener instalado docker (tutorial):  
 
@@ -63,16 +102,60 @@ Hacer build de la imagen:
 docker build -t mantenedor-de-usuarios .
 ```
 
-Ejecutar imagen:
+<br>
 
+Realizar un tag de la imagen:
 ```
-docker run -p 8080:8080 mantenedor-de-usuarios
+docker tag mantenedor-de-usuarios gcr.io/[TAG]/mantenedor-de-usuarios
 ```
 
-Con eso el backend quedará ecuchando en el puerto 8080.
+<br>
 
+Push de la imagen a algún registry (en mi caso Artifact Registry de GCP):
+```
+docker push gcr.io/[TAG]/mantenedor-de-usuarios
+```
 
-### Ver Swagger 
+Utilizar la imagen cargada para el despliegue, ya sea un cluster de Kubernetes Engine, docker, AWS Fargate, Cloud Run de GCP o lo que se requiera.
+
+<br>
+
+### Ver Swagger en local:
+
 Acceder a la URL: http://localhost:8080/swagger-ui/index.html#/
+
 Open API: http://localhost:8080/v3/api-docs
+
+<br>
+
+### FRONTEND
+
+### Levantar el frontend:
+
+Primero hay que modificar el valor de la variable apiBaseUrl que se encuentra en la carpeta src/environment/environment.ts de la carpeta del front, se deberá modificar por la URL donde se encuentra desplegado el backend.
+
+Para levantar el frontend primero hay que instalar las dependencias con npm, hay que acceder a la ruta /Frontentd/mantenedor-usuarios y ejecutar:
+```
+npm install
+```
+
+<br>
+
+Posterior a instalar las dependencias, va a depender de qué ambiente se requiera ejecutar. 
+
+Si se desea ejecutar en ambiente de desarrollo ejecutar:
+```
+npm run start
+```
+
+<br>
+
+Esto dejará el frontend de la app ejecutándose en el puerto 3000.
+
+Por otro lado si se necesita hacer build para un despliegue productivo ejecutar:
+```
+npm run build
+```
+
+Esto dejará todo el contenido estático en la carpeta /Frontentd/mantenedor-usuarios/build el cual se puede cargar a un servidor de contenido estático para ser servido en un ambiente productivo (en mi caso lo cargué en un Bucket S3 de AWS).
 
