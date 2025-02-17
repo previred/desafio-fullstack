@@ -1,0 +1,12 @@
+2025-02-17 01:00:31.637790-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select ue1_0.id,ue1_0.apellidos,ue1_0.contrasena,ue1_0.correo_electronico,ue1_0.dv,ue1_0.fecha_nacimiento,ue1_0.nombres,ue1_0.rut from users ue1_0 [42104-232]
+2025-02-17 01:01:11.091168-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select ue1_0.id,ue1_0.apellidos,ue1_0.contrasena,ue1_0.correo_electronico,ue1_0.dv,ue1_0.fecha_nacimiento,ue1_0.nombres,ue1_0.rut from users ue1_0 where ue1_0.rut=? [42104-232]
+2025-02-17 01:01:42.535937-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select ue1_0.id,ue1_0.apellidos,ue1_0.contrasena,ue1_0.correo_electronico,ue1_0.dv,ue1_0.fecha_nacimiento,ue1_0.nombres,ue1_0.rut from users ue1_0 [42104-232]
+2025-02-17 01:04:55.179259-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USERS" not found (this database is empty); SQL statement:
+select ue1_0.id,ue1_0.apellidos,ue1_0.contrasena,ue1_0.correo_electronico,ue1_0.dv,ue1_0.fecha_nacimiento,ue1_0.nombres,ue1_0.rut from users ue1_0 where ue1_0.rut=? [42104-232]

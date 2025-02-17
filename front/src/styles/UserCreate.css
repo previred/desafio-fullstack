@@ -1,0 +1,14 @@
+.user-create-container {
+    display: flex;
+    justify-content: center; /* 🔹 Centra horizontalmente */
+    align-items: center; /* 🔹 Centra verticalmente */
+    height: calc(100vh - 64px); /* 🔹 Ocupar toda la pantalla, restando el navbar */
+    width: 100%;
+  }
+  
+  /* 🔹 Asegura que el formulario tenga un ancho correcto */
+  .user-form-wrapper {
+    width: 100%;
+    max-width: 500px; /* 🔹 Ajusta el tamaño para que no sea demasiado ancho */
+  }
+  

@@ -1,0 +1,25 @@
+/* Contenedor principal para centrar el formulario en la página */
+.container {
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    min-height: 100vh; /* Ocupar toda la pantalla */
+    padding: 20px;
+  }
+  
+  /* Formulario */
+  .paper {
+    padding: 24px;
+    width: 100%;
+    max-width: 500px; /* No muy ancho */
+    text-align: center;
+  }
+  
+  /* Botones alineados a la izquierda y derecha */
+  .button-container {
+    display: flex;
+    justify-content: space-between; /* Alinea botones como antes */
+    width: 100%;
+    margin-top: 20px;
+  }
+  
