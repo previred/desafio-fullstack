@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend  # Ruta a tu frontend
+      dockerfile: Dockerfile  # Especifica si el nombre del Dockerfile es diferente
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    environment:
+      - NODE_ENV=development  # Si es un entorno de desarrollo
+  backend:
+    build:
+      context: ./backend  # Ruta a tu backend
+      dockerfile: Dockerfile  # Especifica si el nombre del Dockerfile es diferente
+    ports:
+      - "8080:8080"
