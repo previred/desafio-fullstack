@@ -1,51 +1,181 @@
-# Desafío Técnico para postulantes a Desarrolladores Fullstack
-![Status](https://img.shields.io/badge/Lifecycle-active-green)&nbsp; ![Release](https://img.shields.io/badge/Release-v1.0.0-purple)&nbsp; [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+# 🛠️ Gestión de Tareas con Spring Boot
 
-## Objetivos
->Este desafío tiene como objetivo evaluar tus habilidades como desarrollador Fullstack, especialmente en Java, Spring Boot, Node.js, React, y principios de desarrollo de software. 
+Este proyecto es una API REST que permite gestionar tareas. Implementa autenticación con JWT, documentación con OpenAPI y Swagger, y sigue principios SOLID y mejores prácticas de desarrollo.
 
-## Requerimiento
+---
 
-Esta prueba consiste en desarrollar un mantenedor de usuarios simple por medio de una API de usuarios utilizando Java con Spring Boot en el backend, y un front-end en React que permita realizar el CRUD a través de una interfaz sencilla.
+## 📄 Tecnologías Utilizadas
 
-## Requisitos Técnicos
+- **Java 17**
+- **Spring Boot 3.4.0**
+- **Spring Security (JWT)**
+- **Spring Data JPA (Hibernate)**
+- **H2 Database (Base de datos en memoria)**
+- **Lombok**
+- **Swagger con OpenAPI 3**
+- **Maven como gestor de dependencias**
+- **API First (OpenAPI Generator)**
 
-### Backend
+---
 
-- **Java 17**: Debes utilizar Java 17 para el desarrollo del backend.
-- **Spring Boot 3.4.x**: Crear una API RESTful utilizando Spring Boot 3.4.2 o la última disponible.
-- **OpenAPI & Diseño de APIs**: Debes exponer la API siguiendo las mejores prácticas en cuanto a la definición de rutas y estructura, preferentemente utilizando OpenAPI para el diseño y la documentación de la misma.
-- **Maven**: Debes emplear Apache Maven para la construcción del artefacto.
-- **CRUD de Usuarios**: La API debe ser capaz de realizar las siguientes operaciones CRUD sobre los usuarios:
-  - **Crear**: Registrar un nuevo usuario.
-  - **Leer**: Obtener una lista de usuarios o buscar por ID.
-  - **Actualizar**: Modificar la información de un usuario existente.
-  - **Eliminar**: Eliminar un usuario.
-- **Modelo de Usuario**: Los usuarios deben tener los siguientes atributos:
-  - `nombres`: String
-  - `apellidos`: String
-  - `rut`: Long
-  - `dv`: String
-  - `fechaNacimiento`: Date
-  - `correoElectronico`: String
-  - `contrasena`: String
-- **Persistencia**: Debes utilizar H2 como base de datos en memoria para almacenar los usuarios y el uso de JPA por medio de Spring Data.
-- **Separación de Capas**: Debe contener coherencia de separación de capas y distribución de packages.
+## 🛠️ Instalación y Configuración
 
-### Frontend
+### 🔹 1. Clonar el repositorio
 
-- **React**: Debes crear una interfaz de usuario para administrar los usuarios utilizando React 17 o superior.
-- **Javascript y Typescript**: Debes usar JavaScript y TypeScript.
-- **Separación de Capas**: El código debe seguir un diseño de separación de responsabilidades entre componentes, servicios, y gestión de estado.
-- **Consumo de APIs**: El front-end debe interactuar con la API de backend para realizar las operaciones CRUD (crear, editar, eliminar, listar).
-- **Mantenedor de Usuarios**: La interfaz debe permitir realizar las siguientes acciones sobre los usuarios:
-  - Crear un nuevo usuario.
-  - Editar un usuario existente.
-  - Eliminar un usuario.
-  - Listar todos los usuarios.
+```bash
+git clone https://github.com/previred/desafio-spring-boot.git
+cd gestion-tareas
+```
 
-## Entregables
+### 🔹 2. Configurar las variables de entorno
 
-- **Repositorio Git**: Envía tu desafío como un Pull Request a este repositorio indicando tu nombre, correo y cargo al que postulas. Todos los PR serán rechazados, no es un indicador de la prueba.
-- **Instrucciones de Ejecución**: Incluir un archivo `INSTRUCTIONS.md` con las instrucciones necesarias para ejecutar tanto el backend como el frontend o como los contenedores como Docker/Docker Compose si fueran empleados. Considere que no se utilizan IDEs para la revisión de los desafíos, por lo que las instrucciones deberán ser enfocadas para un entorno de ambiente pre productivo (terminal/consola).
-- **Documentación OpenAPI**: En el repositorio, debe incluir un archivo `openapi.yaml` con el diseño de la API de usuarios.
+Crea un archivo `` en `src/main/resources/` con la siguiente configuración:
+
+```properties
+# Configuración 
+spring.application.name=desafio-spring-boot
+spring.jackson.deserialization.fail-on-unknown-properties=true
+
+# Configuración de la base de datos H2
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2-console
+spring.datasource.url=jdbc:h2:mem:desafio
+spring.datasource.driverClassName=org.h2.Driver
+spring.datasource.username=sa
+spring.datasource.password=
+
+# Clave secreta para JWT
+jwt.secret=eXNyYTI1NlNlY3JldFNlY3JldEhhc2g2NDMySW5QbGFjZQ==
+```
+
+### 🔹 3. Construir el proyecto
+
+```bash
+mvn clean install
+```
+
+### 🔹 4. Ejecutar la aplicación
+
+```bash
+mvn spring-boot:run
+```
+
+La API estará disponible en:📍 [**http://localhost:8080**](http://localhost:8080)
+
+
+---
+
+## 🔐 Autenticación con JWT
+
+El sistema usa JWT para proteger los endpoints. Para obtener un token, inicia sesión con:
+
+### 👉 **Login**
+
+**Endpoint:** `POST /api/auth/login`**Ejemplo de solicitud:**
+
+```json
+{
+  "username": "Ronny",
+  "password": "Password123!"
+}
+```
+
+**Ejemplo de respuesta:**
+
+```json
+{
+  "message": "Inicio de sesión exitoso",
+  "token": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJSb25ueSIsImlhdCI6MTc0MTIzMjE0NCwiZXhwIjoxNzQxMjY4MTQ0fQ.-FB4qhVJ1Cr-scOVSU3ncafJ04gNiuQHlIGyj5p5yQU"
+}
+```
+
+**🔗 Importante:** En cada petición autenticada, agregar el token en el **Header**:
+
+```
+Authorization: Bearer {token}
+```
+
+---
+
+## 📈 Documentación de la API
+
+Swagger está disponible en:📍 [**http://localhost:8080/swagger-ui/index.html#/**](http://localhost:8080/swagger-ui/index.html#/)
+
+La Documenatcion en Postman en:📍 [**https://documenter.getpostman.com/view/18224934/2sAYdmk7mr**](https://documenter.getpostman.com/view/18224934/2sAYdmk7mr)
+---
+
+## 🔍 Endpoints Disponibles
+
+### 🔒 **Autenticación**
+
+| Método | Endpoint          | Descripción                  | Protegido |
+| ------ | ----------------- | ---------------------------- | --------- |
+| `POST` | `/api/auth/login` | Iniciar sesión y obtener JWT | ❌ No      |
+
+---
+
+### 👤 **Usuarios**
+
+| Método   | Endpoint             | Descripción            | Protegido |
+| -------- | -------------------- | ---------------------- | --------- |
+| `GET`    | `/api/v1/users`      | Listar usuarios        | ✅ Sí      |
+| `GET`    | `/api/v1/users/{id}` | Obtener usuario por ID | ✅ Sí      |
+| `POST`   | `/api/v1/users`      | Crear nuevo usuario    | ✅ Sí      |
+| `PUT`    | `/api/v1/users/{id}` | Actualizar usuario     | ✅ Sí      |
+| `DELETE` | `/api/v1/users/{id}` | Eliminar usuario       | ✅ Sí      |
+
+---
+
+### ✅ **Tareas**
+
+| Método   | Endpoint                                 | Descripción               | Protegido |
+| -------- | ---------------------------------------- | ------------------------- | --------- |
+| `GET`    | `/api/v1/tasks`                          | Listar todas las tareas   | ✅ Sí      |
+| `GET`    | `/api/v1/tasks/{id}`                     | Obtener tarea por ID      | ✅ Sí      |
+| `GET`    | `/api/v1/tasks/search?keyword={palabra}` | Buscar por palabra clave  | ✅ Sí      |
+| `GET`    | `/api/v1/tasks/grouped-status`           | Agrupar tareas por estado | ✅ Sí      |
+| `POST`   | `/api/v1/tasks`                          | Crear nueva tarea         | ✅ Sí      |
+| `PUT`    | `/api/v1/tasks/{id}`                     | Actualizar tarea          | ✅ Sí      |
+| `DELETE` | `/api/v1/tasks/{id}`                     | Eliminar tarea            | ✅ Sí      |
+
+---
+
+### 📊 **Estados de Tareas**
+
+| Método   | Endpoint                    | Descripción              | Protegido |
+| -------- |-----------------------------|--------------------------| --------- |
+| `GET`    | `/api/v1/task-status`       | Listar todas las estados | ✅ Sí      |
+| `GET`    | `/api/v1/task-status/{id}`  | Obtener estado por ID    | ✅ Sí      |
+| `POST`   | `/api/v1/task-status`       | Crear nuevo estado       | ✅ Sí      |
+| `PUT`    | `/api/v1/tasks-status/{id}` | Actualizar tarea         | ✅ Sí      |
+| `DELETE` | `/api/v1/tasks-status/{id}` | Eliminar tarea           | ✅ Sí      |
+
+---
+
+
+## 🎡 Datos del Proyecto
+
+### 💪 **Buenas Prácticas Implementadas**
+
+- ✅ Principios **SOLID**
+- ✅ Uso de **Streams y Lambdas**
+- ✅ Seguridad con **JWT y Spring Security**
+- ✅ Documentación con **Swagger**
+- ✅ Arquitectura con **DTOs y Repositories**
+- ✅ Implementación de **API First con OpenAPI**
+
+### ✨ **Puntos Extras**
+
+- ✅ **API First** usando `openapi-generator-maven-plugin`
+- ✅ **Errores manejados globalmente** (`GlobalExceptionHandler`)
+- ✅ **Código modular y reutilizable**
+- ✅ **Documentación clara y concisa**
+
+
+### 👨‍💻 **Autor**
+
+- 📌 **Nombre:** `Ronny Joel Chupillon Silva`
+- 📌 **Correo:** (`cronnyjoel2@gmail.com`)
+- 📌 **Cargo:** `Desarrollador Full Stack Backend`
+- 📌 **LinkedIn:** [Ronny Joel Chupillon Silva](https://www.linkedin.com/in/ronny-joel-chupillon-silva-874a1b226/)
+
