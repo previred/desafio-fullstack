@@ -55,7 +55,8 @@ src
 ├── hooks           # Custom hooks para lógica reutilizable
 ├── services        # Comunicación con APIs
 ├── types           # Tipos TypeScript
-├── pages           # Vistas principales
+├── validations     # Esquemas de validación utilizando Yup
+├── utils           # Funciones utilitarias (formateo de rut, fechas)
 ├── tests           # Tests unitarios
 └── main.tsx        # Punto de entrada de la aplicación
 ```
