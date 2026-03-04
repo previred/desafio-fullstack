@@ -1,0 +1,309 @@
+openapi: 3.0.3
+
+info:
+  title: User Manager API
+  description: |
+    API RESTful para el mantenimiento de usuarios del sistema.
+
+    ## Modelo de Usuario
+    Atributos según especificación: `nombres`, `apellidos`, `rut`, `dv`,
+    `fechaNacimiento`, `correoElectronico`, `contrasena`.
+    La contraseña **nunca** aparece en las respuestas de la API.
+
+    ## Errores estándar
+    | Código | HTTP | Descripción |
+    |---|---|---|
+    | `USUARIO_NO_ENCONTRADO` | 404 | ID no existe en el sistema |
+    | `CONFLICTO_DATOS`       | 409 | RUT o correo ya registrado |
+    | `DATOS_INVALIDOS`       | 400 | Validación de campo fallida |
+    | `ERROR_INTERNO`         | 500 | Error inesperado del servidor |
+
+  version: 1.0.0
+  contact:
+    name: User Manager
+    email: contacto@usermanager.cl
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Servidor de desarrollo local
+
+tags:
+  - name: Usuarios
+    description: Operaciones CRUD sobre usuarios del sistema
+
+paths:
+
+  /usuarios:
+
+    get:
+      tags: [Usuarios]
+      summary: Listar todos los usuarios
+      operationId: obtenerUsuarios
+      responses:
+        '200':
+          description: Lista obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UsuarioResponse'
+              example:
+                - id: 1
+                  nombres: Juan Carlos
+                  apellidos: González Pérez
+                  rut: 12345678
+                  dv: "9"
+                  fechaNacimiento: "1990-05-15"
+                  correoElectronico: juan.gonzalez@email.com
+
+    post:
+      tags: [Usuarios]
+      summary: Crear un nuevo usuario
+      operationId: crearUsuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioRequest'
+            example:
+              nombres: Juan Carlos
+              apellidos: González Pérez
+              rut: 12345678
+              dv: "9"
+              fechaNacimiento: "1990-05-15"
+              correoElectronico: juan.gonzalez@email.com
+              contrasena: secreto123
+      responses:
+        '201':
+          description: Usuario creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: DATOS_INVALIDOS
+                mensaje: El campo correoElectronico no tiene un formato válido
+                timestamp: "2025-01-15T10:30:00"
+        '409':
+          description: RUT o correo ya existe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: CONFLICTO_DATOS
+                mensaje: Ya existe un usuario con el rut 12345678
+                timestamp: "2025-01-15T10:30:00"
+
+  /usuarios/{id}:
+
+    get:
+      tags: [Usuarios]
+      summary: Obtener un usuario por ID
+      operationId: obtenerUsuarioPorId
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID único del usuario
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        '200':
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioResponse'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                codigo: USUARIO_NO_ENCONTRADO
+                mensaje: No se encontró el usuario con id 1
+                timestamp: "2025-01-15T10:30:00"
+
+    put:
+      tags: [Usuarios]
+      summary: Actualizar un usuario existente
+      operationId: actualizarUsuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID único del usuario a actualizar
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioRequest'
+      responses:
+        '200':
+          description: Usuario actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: RUT o correo ya pertenece a otro usuario
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags: [Usuarios]
+      summary: Eliminar un usuario
+      operationId: eliminarUsuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID único del usuario a eliminar
+          schema:
+            type: integer
+            format: int64
+            example: 1
+      responses:
+        '204':
+          description: Usuario eliminado exitosamente
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+
+    UsuarioRequest:
+      type: object
+      description: Datos de entrada para creación y actualización de usuarios
+      required:
+        - nombres
+        - apellidos
+        - rut
+        - dv
+        - fechaNacimiento
+        - correoElectronico
+        - contrasena
+      properties:
+        nombres:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: Juan Carlos
+        apellidos:
+          type: string
+          minLength: 2
+          maxLength: 100
+          example: González Pérez
+        rut:
+          type: integer
+          format: int64
+          description: RUT sin dígito verificador; debe ser único en el sistema
+          example: 12345678
+        dv:
+          type: string
+          minLength: 1
+          maxLength: 1
+          pattern: '^[0-9Kk]$'
+          description: Dígito verificador del RUT (0-9 o K/k)
+          example: "9"
+        fechaNacimiento:
+          type: string
+          format: date
+          description: Formato ISO 8601; debe ser fecha pasada
+          example: "1990-05-15"
+        correoElectronico:
+          type: string
+          format: email
+          maxLength: 150
+          description: Debe ser único en el sistema
+          example: juan.gonzalez@email.com
+        contrasena:
+          type: string
+          minLength: 6
+          maxLength: 100
+          description: Mínimo 6 caracteres; nunca se retorna en las respuestas
+          example: secreto123
+
+    UsuarioResponse:
+      type: object
+      description: Datos del usuario. La contraseña es deliberadamente excluida.
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        nombres:
+          type: string
+          example: Juan Carlos
+        apellidos:
+          type: string
+          example: González Pérez
+        rut:
+          type: integer
+          format: int64
+          example: 12345678
+        dv:
+          type: string
+          example: "9"
+        fechaNacimiento:
+          type: string
+          format: date
+          example: "1990-05-15"
+        correoElectronico:
+          type: string
+          example: juan.gonzalez@email.com
+
+    ErrorResponse:
+      type: object
+      description: Estructura estándar para todas las respuestas de error
+      properties:
+        codigo:
+          type: string
+          enum:
+            - USUARIO_NO_ENCONTRADO
+            - CONFLICTO_DATOS
+            - DATOS_INVALIDOS
+            - ERROR_INTERNO
+          example: USUARIO_NO_ENCONTRADO
+        mensaje:
+          type: string
+          example: No se encontró el usuario con id 1
+        timestamp:
+          type: string
+          format: date-time
+          example: "2026-01-15T10:30:00"

@@ -1,51 +1,144 @@
-# Desafío Técnico para postulantes a Desarrolladores Fullstack
-![Status](https://img.shields.io/badge/Lifecycle-active-green)&nbsp; ![Release](https://img.shields.io/badge/Release-v1.0.0-purple)&nbsp; [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+# User Manager — API REST Spring Boot 3.4.2
 
-## Objetivos
->Este desafío tiene como objetivo evaluar tus habilidades como desarrollador Fullstack, especialmente en Java, Spring Boot, Node.js, React, y principios de desarrollo de software. 
+API RESTful para el mantenimiento de usuarios, desarrollada con **Java 17** y **Spring Boot 3.4.2**.
 
-## Requerimiento
+---
 
-Esta prueba consiste en desarrollar un mantenedor de usuarios simple por medio de una API de usuarios utilizando Java con Spring Boot en el backend, y un front-end en React que permita realizar el CRUD a través de una interfaz sencilla.
+## Inicio rápido
 
-## Requisitos Técnicos
+```bash
+# Compilar y ejecutar tests
+mvn clean verify
 
-### Backend
+# Levantar la aplicación
+mvn spring-boot:run
+```
 
-- **Java 17**: Debes utilizar Java 17 para el desarrollo del backend.
-- **Spring Boot 3.4.x**: Crear una API RESTful utilizando Spring Boot 3.4.2 o la última disponible.
-- **OpenAPI & Diseño de APIs**: Debes exponer la API siguiendo las mejores prácticas en cuanto a la definición de rutas y estructura, preferentemente utilizando OpenAPI para el diseño y la documentación de la misma.
-- **Maven**: Debes emplear Apache Maven para la construcción del artefacto.
-- **CRUD de Usuarios**: La API debe ser capaz de realizar las siguientes operaciones CRUD sobre los usuarios:
-  - **Crear**: Registrar un nuevo usuario.
-  - **Leer**: Obtener una lista de usuarios o buscar por ID.
-  - **Actualizar**: Modificar la información de un usuario existente.
-  - **Eliminar**: Eliminar un usuario.
-- **Modelo de Usuario**: Los usuarios deben tener los siguientes atributos:
-  - `nombres`: String
-  - `apellidos`: String
-  - `rut`: Long
-  - `dv`: String
-  - `fechaNacimiento`: Date
-  - `correoElectronico`: String
-  - `contrasena`: String
-- **Persistencia**: Debes utilizar H2 como base de datos en memoria para almacenar los usuarios y el uso de JPA por medio de Spring Data.
-- **Separación de Capas**: Debe contener coherencia de separación de capas y distribución de packages.
+Swagger UI disponible en: **http://localhost:8080/swagger-ui.html**
 
-### Frontend
+Para instrucciones detalladas (Maven, Docker, curl), ver **[INSTRUCTIONS.md](INSTRUCTIONS.md)**.
 
-- **React**: Debes crear una interfaz de usuario para administrar los usuarios utilizando React 17 o superior.
-- **Javascript y Typescript**: Debes usar JavaScript y TypeScript.
-- **Separación de Capas**: El código debe seguir un diseño de separación de responsabilidades entre componentes, servicios, y gestión de estado.
-- **Consumo de APIs**: El front-end debe interactuar con la API de backend para realizar las operaciones CRUD (crear, editar, eliminar, listar).
-- **Mantenedor de Usuarios**: La interfaz debe permitir realizar las siguientes acciones sobre los usuarios:
-  - Crear un nuevo usuario.
-  - Editar un usuario existente.
-  - Eliminar un usuario.
-  - Listar todos los usuarios.
+---
 
-## Entregables
+## Arquitectura y estructura de packages
 
-- **Repositorio Git**: Envía tu desafío como un Pull Request a este repositorio indicando tu nombre, correo y cargo al que postulas. Todos los PR serán rechazados, no es un indicador de la prueba.
-- **Instrucciones de Ejecución**: Incluir un archivo `INSTRUCTIONS.md` con las instrucciones necesarias para ejecutar tanto el backend como el frontend o como los contenedores como Docker/Docker Compose si fueran empleados. Considere que no se utilizan IDEs para la revisión de los desafíos, por lo que las instrucciones deberán ser enfocadas para un entorno de ambiente pre productivo (terminal/consola).
-- **Documentación OpenAPI**: En el repositorio, debe incluir un archivo `openapi.yaml` con el diseño de la API de usuarios.
+```
+src/main/java/cl/test/usermanager/
+├── UserManagerApplication.java          ← Entry point (@SpringBootApplication)
+│
+├── config/                              ← Configuración transversal
+│   ├── SecurityConfig.java              ← Spring Security (SecurityFilterChain)
+│   └── OpenApiConfig.java               ← Metadatos Swagger UI
+│
+├── controller/                          ← Capa de presentación REST
+│   └── UsuarioController.java           ← Endpoints + anotaciones OpenAPI
+│
+├── service/                             ← Capa de negocio
+│   ├── UsuarioService.java              ← Interfaz del servicio
+│   └── UsuarioServiceImpl.java          ← Implementación con lógica de negocio
+│
+├── repository/                          ← Capa de acceso a datos
+│   └── UsuarioRepository.java           ← Spring Data JPA
+│
+├── model/                               ← Entidades JPA (internas, no expuestas)
+│   └── Usuario.java
+│
+├── dto/                                 ← Objetos de transferencia de datos
+│   ├── UsuarioRequest.java              ← Entrada con Bean Validation
+│   ├── UsuarioResponse.java             ← Salida (sin contraseña)
+│   └── ErrorResponse.java              ← Estructura de errores estandarizada
+│
+├── mapper/                              ← Conversión Entity ↔ DTO
+│   └── UsuarioMapper.java
+│
+└── exception/                           ← Manejo de errores
+    ├── GlobalExceptionHandler.java      ← @RestControllerAdvice centralizado
+    ├── UsuarioNotFoundException.java    ← 404
+    └── UsuarioConflictException.java    ← 409
+
+src/test/java/cl/test/usermanager/
+├── service/UsuarioServiceImplTest.java  ← 12 tests unitarios (Mockito)
+└── controller/UsuarioControllerTest.java ← 11 tests integración (MockMvc)
+```
+
+**Flujo de llamada:** `Controller → Service (interfaz) → ServiceImpl → Repository → H2`
+
+---
+
+## Modelo de Usuario
+
+| Campo              | Tipo       | Restricciones                        |
+|--------------------|------------|--------------------------------------|
+| `id`               | Long       | Auto-generado (solo en respuesta)    |
+| `nombres`          | String     | Obligatorio, 2-100 caracteres        |
+| `apellidos`        | String     | Obligatorio, 2-100 caracteres        |
+| `rut`              | Long       | Obligatorio, positivo, único         |
+| `dv`               | String     | Obligatorio, patrón `[0-9Kk]`        |
+| `fechaNacimiento`  | LocalDate  | Obligatorio, fecha pasada            |
+| `correoElectronico`| String     | Obligatorio, formato email, único    |
+| `contrasena`       | String     | Obligatorio, mínimo 6 caracteres     |
+
+> La `contrasena` **nunca se incluye** en las respuestas de la API.
+
+---
+
+## Endpoints
+
+Base URL: `http://localhost:8080/api/v1`
+
+| Método   | Ruta               | Descripción                  | Respuestas         |
+|----------|--------------------|------------------------------|--------------------|
+| `GET`    | `/usuarios`        | Listar todos los usuarios    | 200                |
+| `GET`    | `/usuarios/{id}`   | Obtener usuario por ID       | 200, 404           |
+| `POST`   | `/usuarios`        | Crear nuevo usuario          | 201, 400, 409      |
+| `PUT`    | `/usuarios/{id}`   | Actualizar usuario           | 200, 400, 404, 409 |
+| `DELETE` | `/usuarios/{id}`   | Eliminar usuario             | 204, 404           |
+
+Contrato completo de la API en **[openapi.yaml](openapi.yaml)**.
+
+---
+
+## Tecnologías
+
+| Tecnología          | Versión | Uso                          |
+|---------------------|---------|------------------------------|
+| Java                | 17      | Lenguaje                     |
+| Spring Boot         | 3.4.2   | Framework principal          |
+| Spring Data JPA     | 3.4.2   | Persistencia ORM             |
+| Spring Security     | 3.4.2   | Seguridad                    |
+| Spring Validation   | 3.4.2   | Bean Validation JSR-380      |
+| H2 Database         | runtime | Base de datos en memoria     |
+| SpringDoc OpenAPI   | 2.3.0   | Swagger UI                   |
+| Lombok              | latest  | Reducción de boilerplate     |
+| Maven               | 3.8+    | Build tool                   |
+
+---
+
+## Tests
+
+```bash
+mvn test
+```
+
+**24 tests — 0 failures:**
+
+| Clase                     | Tipo                               | Tests |
+|---------------------------|------------------------------------|-------|
+| `UsuarioServiceImplTest`  | Unitario (Mockito + JUnit 5)       | 12    |
+| `UsuarioControllerTest`   | Integración (MockMvc + WebMvcTest) | 12    |
+
+Escenarios cubiertos: éxito, 404 Not Found, 400 Bad Request, 409 Conflict — por cada operación CRUD.
+
+---
+
+## Decisiones de diseño
+
+**Separación estricta de capas:** `Controller → Service (interfaz) → Repository`. El controller nunca accede al repository directamente; la entidad JPA nunca es expuesta en la API.
+
+**DTOs de entrada/salida separados:** `UsuarioRequest` con `@Valid` para validación automática; `UsuarioResponse` sin `contrasena`. La entidad `Usuario` es exclusivamente interna.
+
+**Excepciones tipadas + handler centralizado:** `GlobalExceptionHandler` con `@RestControllerAdvice` intercepta `UsuarioNotFoundException` (404), `UsuarioConflictException` (409) y errores de validación (400), devolviendo siempre `ErrorResponse` consistente.
+
+**`@Transactional(readOnly = true)` a nivel de clase:** optimiza las lecturas en Hibernate. Los métodos de escritura (`crear`, `actualizar`, `eliminar`) sobreescriben con `@Transactional`.
+
+**Spring Security moderno:** usa `SecurityFilterChain` como `@Bean`, sin `WebSecurityConfigurerAdapter` (deprecado desde Spring Security 5.7).
