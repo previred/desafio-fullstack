@@ -80,7 +80,7 @@ export default function UsersTable({ search }: Props) {
         >
             <div
                 style={{ backgroundColor: colors.border }}
-                className="grid grid-cols-[1.8fr_2fr_1.5fr_0.8fr] gap-4 px-6 py-3 text-lg font-medium"
+                className="hidden sm:grid sm:grid-cols-[1.8fr_2fr_1.5fr_0.8fr] sm:gap-4 sm:px-6 sm:py-3 sm:text-lg sm:font-medium"
             >
                 <div>Nombre</div>
                 <div>Email</div>
