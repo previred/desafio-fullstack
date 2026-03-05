@@ -1,51 +1,58 @@
-# Desafío Técnico para postulantes a Desarrolladores Fullstack
-![Status](https://img.shields.io/badge/Lifecycle-active-green)&nbsp; ![Release](https://img.shields.io/badge/Release-v1.0.0-purple)&nbsp; [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+# Users API
 
-## Objetivos
->Este desafío tiene como objetivo evaluar tus habilidades como desarrollador Fullstack, especialmente en Java, Spring Boot, Node.js, React, y principios de desarrollo de software. 
+## Descripción
+Users API es un mantenedor de usuarios, que realiza la gestión de estos. Permite integración con OpenAPI, para generar directamente los controladores y ver todo esto en Swagger. 
 
-## Requerimiento
+Funcionalidades principales:
+- Listar usuarios
+- Crear usuarios
+- Eliminar usuarios
+- Validaciones datos de entrada
+- Documentación automática de la API
 
-Esta prueba consiste en desarrollar un mantenedor de usuarios simple por medio de una API de usuarios utilizando Java con Spring Boot en el backend, y un front-end en React que permita realizar el CRUD a través de una interfaz sencilla.
+---
 
-## Requisitos Técnicos
+## Tecnologías utilizadas
 
-### Backend
+- **Java 17**
+- **Git**
+- **Spring Boot 3.x**
+- **OpenAPI 3 / Springdoc OpenAPI**
+- **Maven**
+- **H2 Database**
+- **Swagger UI** para documentación interactiva
 
-- **Java 17**: Debes utilizar Java 17 para el desarrollo del backend.
-- **Spring Boot 3.4.x**: Crear una API RESTful utilizando Spring Boot 3.4.2 o la última disponible.
-- **OpenAPI & Diseño de APIs**: Debes exponer la API siguiendo las mejores prácticas en cuanto a la definición de rutas y estructura, preferentemente utilizando OpenAPI para el diseño y la documentación de la misma.
-- **Maven**: Debes emplear Apache Maven para la construcción del artefacto.
-- **CRUD de Usuarios**: La API debe ser capaz de realizar las siguientes operaciones CRUD sobre los usuarios:
-  - **Crear**: Registrar un nuevo usuario.
-  - **Leer**: Obtener una lista de usuarios o buscar por ID.
-  - **Actualizar**: Modificar la información de un usuario existente.
-  - **Eliminar**: Eliminar un usuario.
-- **Modelo de Usuario**: Los usuarios deben tener los siguientes atributos:
-  - `nombres`: String
-  - `apellidos`: String
-  - `rut`: Long
-  - `dv`: String
-  - `fechaNacimiento`: Date
-  - `correoElectronico`: String
-  - `contrasena`: String
-- **Persistencia**: Debes utilizar H2 como base de datos en memoria para almacenar los usuarios y el uso de JPA por medio de Spring Data.
-- **Separación de Capas**: Debe contener coherencia de separación de capas y distribución de packages.
+---
 
-### Frontend
+## Instalación
 
-- **React**: Debes crear una interfaz de usuario para administrar los usuarios utilizando React 17 o superior.
-- **Javascript y Typescript**: Debes usar JavaScript y TypeScript.
-- **Separación de Capas**: El código debe seguir un diseño de separación de responsabilidades entre componentes, servicios, y gestión de estado.
-- **Consumo de APIs**: El front-end debe interactuar con la API de backend para realizar las operaciones CRUD (crear, editar, eliminar, listar).
-- **Mantenedor de Usuarios**: La interfaz debe permitir realizar las siguientes acciones sobre los usuarios:
-  - Crear un nuevo usuario.
-  - Editar un usuario existente.
-  - Eliminar un usuario.
-  - Listar todos los usuarios.
+1. Abrir terminal o git bash con maven y jdk17 previamente instalados.
+2. Clonar el repositorio: git clone https://github.com/previred/desafio-fullstack (Desde rama main)
+3. Construir el proyecto con: mvn clean install 
+4. Levantar proyecto con: mvn spring-boot:run
+5. Ingresar a swagger con la url: http://localhost:8080/swagger-ui/index.html#/
 
-## Entregables
+## Probar Endpoints Creados
 
-- **Repositorio Git**: Envía tu desafío como un Pull Request a este repositorio indicando tu nombre, correo y cargo al que postulas. Todos los PR serán rechazados, no es un indicador de la prueba.
-- **Instrucciones de Ejecución**: Incluir un archivo `INSTRUCTIONS.md` con las instrucciones necesarias para ejecutar tanto el backend como el frontend o como los contenedores como Docker/Docker Compose si fueran empleados. Considere que no se utilizan IDEs para la revisión de los desafíos, por lo que las instrucciones deberán ser enfocadas para un entorno de ambiente pre productivo (terminal/consola).
-- **Documentación OpenAPI**: En el repositorio, debe incluir un archivo `openapi.yaml` con el diseño de la API de usuarios.
+1. Dentro de Swagger, para listar y eliminar Usuarios solo probar.
+2. Para crear, ingresar un body request con este formato(se hizo simulando lo que aproximadamente se haría desde el frontend):
+   {
+   "nombres": "Juan",
+   "apellidos": "Perez",
+   "rutCompleto": "11111111",
+   "correoElectronico": "jperez@gmail.com",
+   "contrasena": "12345",
+   "fechaNacimiento": "15-02-1990"
+   }
+3. Para actualizar un usuario, ingresar un body request con este formato:
+   {
+   "nombres": "Juana",
+   "apellidos": "Perezzz",
+   "correoElectronico": "juaperez@gmail.com",
+   "fechaNacimiento": "01-02-1999"
+   }
+4. Para ver consola Base de Datos H2 con los registros:
+   http://localhost:8080/h2-console
+   User: sa
+   password: 12345
+
