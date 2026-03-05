@@ -1,0 +1,34 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "nombres": "Juan Carlos",
+      "apellidos": "Perez Lopez",
+      "rut": 12345678,
+      "dv": "5",
+      "fechaNacimiento": "1990-05-15",
+      "correoElectronico": "juan.perez@email.com",
+      "contrasena": "Password123"
+    },
+    {
+      "id": 2,
+      "nombres": "Maria Isabel",
+      "apellidos": "Gonzalez Silva",
+      "rut": 98765432,
+      "dv": "1",
+      "fechaNacimiento": "1985-10-20",
+      "correoElectronico": "maria.gonzalez@email.com",
+      "contrasena": "Secure456"
+    },
+    {
+      "id": 3,
+      "nombres": "Pedro Antonio",
+      "apellidos": "Rodriguez Muñoz",
+      "rut": 11222333,
+      "dv": "4",
+      "fechaNacimiento": "1995-03-08",
+      "correoElectronico": "pedro.rodriguez@email.com",
+      "contrasena": "MyPass789"
+    }
+  ]
+}
