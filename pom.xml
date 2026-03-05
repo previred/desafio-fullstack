@@ -6,7 +6,11 @@
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>3.5.7</version>
+<<<<<<< HEAD
 		<relativePath/>
+=======
+		<relativePath/> <!-- lookup parent from repository -->
+>>>>>>> bf81b00 (Jose Vivas - kourbatova@gmail.com - dev BackEnd)
 	</parent>
 	<groupId>com.previred</groupId>
 	<artifactId>users-api</artifactId>
