@@ -1,0 +1,7 @@
+com/previred/users_api/controller/UserController.class
+com/previred/users_api/service/UserService.class
+com/previred/users_api/model/User.class
+com/previred/users_api/UsersApiApplication.class
+com/previred/users_api/repository/UserRepository.class
+com/previred/users_api/model/User$UserBuilder.class
+com/previred/users_api/service/UserServiceImpl.class
