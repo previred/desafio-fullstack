@@ -1,0 +1,240 @@
+openapi: 3.0.3
+info:
+  title: API de Usuarios
+  description: CRUD de usuarios para el backend cl.martini.backend
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Servidor local de desarrollo
+
+tags:
+  - name: Usuarios
+    description: CRUD de usuarios
+
+paths:
+  /api/v1/usuarios:
+    get:
+      tags:
+        - Usuarios
+      summary: Listar todos los usuarios
+      operationId: getAllUsuarios
+      responses:
+        '200':
+          description: Lista de usuarios obtenida exitosamente
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UsuarioResponse'
+
+    post:
+      tags:
+        - Usuarios
+      summary: Crear un nuevo usuario
+      operationId: createUsuario
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioRequest'
+      responses:
+        '201':
+          description: Usuario creado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+
+  /api/v1/usuarios/{id}:
+    get:
+      tags:
+        - Usuarios
+      summary: Obtener usuario por ID
+      operationId: getUsuarioById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del usuario
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioResponse'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      tags:
+        - Usuarios
+      summary: Actualizar un usuario existente
+      operationId: updateUsuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del usuario a actualizar
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UsuarioRequest'
+      responses:
+        '200':
+          description: Usuario actualizado exitosamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UsuarioResponse'
+        '400':
+          description: Datos de entrada inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationErrorResponse'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    delete:
+      tags:
+        - Usuarios
+      summary: Eliminar un usuario
+      operationId: deleteUsuario
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ID del usuario a eliminar
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Usuario eliminado exitosamente
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    UsuarioRequest:
+      type: object
+      required:
+        - nombres
+        - apellidos
+        - rut
+        - dv
+        - fechaNacimiento
+        - correoElectronico
+        - contrasena
+      properties:
+        nombres:
+          type: string
+          description: Nombres del usuario
+          example: Juan Andrés
+        apellidos:
+          type: string
+          description: Apellidos del usuario
+          example: Martínez López
+        rut:
+          type: integer
+          format: int64
+          description: RUT del usuario (sin dígito verificador)
+          example: 12345678
+        dv:
+          type: string
+          maxLength: 1
+          description: Dígito verificador del RUT
+          example: "9"
+        fechaNacimiento:
+          type: string
+          format: date
+          description: Fecha de nacimiento (YYYY-MM-DD)
+          example: "1990-05-15"
+        correoElectronico:
+          type: string
+          format: email
+          description: Correo electrónico único del usuario
+          example: juan.martinez@ejemplo.cl
+        contrasena:
+          type: string
+          minLength: 6
+          description: Contraseña del usuario (mínimo 6 caracteres)
+          example: secreto123
+
+    UsuarioResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: ID autogenerado del usuario
+          example: 1
+        nombres:
+          type: string
+          example: Juan Andrés
+        apellidos:
+          type: string
+          example: Martínez López
+        rut:
+          type: integer
+          format: int64
+          example: 12345678
+        dv:
+          type: string
+          maxLength: 1
+          example: "9"
+        fechaNacimiento:
+          type: string
+          format: date
+          example: "1990-05-15"
+        correoElectronico:
+          type: string
+          format: email
+          example: juan.martinez@ejemplo.cl
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Mensaje de error
+          example: "Usuario no encontrado con id: 99"
+
+    ValidationErrorResponse:
+      type: object
+      description: Mapa de campo a mensaje de error de validación
+      additionalProperties:
+        type: string
+      example:
+        correoElectronico: "El correo electrónico no es válido"
+        contrasena: "La contraseña debe tener al menos 6 caracteres"

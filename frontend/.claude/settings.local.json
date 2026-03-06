@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm uninstall react-router-dom @types/react-router-dom)",
+      "Bash(npx tsc -b --noEmit)"
+    ]
+  }
+}
