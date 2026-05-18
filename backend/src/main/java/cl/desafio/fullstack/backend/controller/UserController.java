@@ -1,7 +1,6 @@
-package cl.desafio.fullstack.backend.infrastructure.api;
+package cl.desafio.fullstack.backend.controller;
 
-import cl.desafio.fullstack.backend.application.dto.CreateUserRequest;
-import cl.desafio.fullstack.backend.application.dto.UpdateUserRequest;
+import cl.desafio.fullstack.backend.application.dto.UserRequest;
 import cl.desafio.fullstack.backend.application.dto.UserResponse;
 import cl.desafio.fullstack.backend.application.service.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,7 +33,7 @@ public class UserController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Crear usuario")
-    public UserResponse create(@Valid @RequestBody CreateUserRequest request) {
+    public UserResponse create(@Valid @RequestBody UserRequest request) {
         return userService.create(request);
     }
 
@@ -52,7 +51,7 @@ public class UserController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar usuario")
-    public UserResponse update(@PathVariable Long id, @Valid @RequestBody UpdateUserRequest request) {
+    public UserResponse update(@PathVariable Long id, @Valid @RequestBody UserRequest request) {
         return userService.update(id, request);
     }
 

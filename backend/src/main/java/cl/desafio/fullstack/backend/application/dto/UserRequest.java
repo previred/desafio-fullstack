@@ -9,7 +9,7 @@ import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
 
-public record UpdateUserRequest(
+public record UserRequest(
         @NotBlank String nombres,
         @NotBlank String apellidos,
         @NotNull Long rut,

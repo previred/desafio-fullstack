@@ -1,7 +1,5 @@
-package cl.desafio.fullstack.backend.infrastructure.api;
+package cl.desafio.fullstack.backend.application.exception;
 
-import cl.desafio.fullstack.backend.application.exception.ConflictException;
-import cl.desafio.fullstack.backend.application.exception.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;

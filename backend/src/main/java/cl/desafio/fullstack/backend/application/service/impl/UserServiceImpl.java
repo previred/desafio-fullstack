@@ -1,7 +1,6 @@
 package cl.desafio.fullstack.backend.application.service.impl;
 
-import cl.desafio.fullstack.backend.application.dto.CreateUserRequest;
-import cl.desafio.fullstack.backend.application.dto.UpdateUserRequest;
+import cl.desafio.fullstack.backend.application.dto.UserRequest;
 import cl.desafio.fullstack.backend.application.dto.UserResponse;
 import cl.desafio.fullstack.backend.application.exception.ConflictException;
 import cl.desafio.fullstack.backend.application.exception.NotFoundException;
@@ -24,7 +23,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponse create(CreateUserRequest request) {
+    public UserResponse create(UserRequest request) {
         validateUniquenessForCreate(request.rut(), request.correoElectronico());
         UserEntity entity = Objects.requireNonNull(UserMapper.toEntity(request));
         UserEntity saved = userRepository.save(entity);
@@ -43,7 +42,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserResponse update(Long id, UpdateUserRequest request) {
+    public UserResponse update(Long id, UserRequest request) {
         UserEntity entity = Objects.requireNonNull(getUserOrThrow(id));
         validateUniquenessForUpdate(id, request.rut(), request.correoElectronico());
         UserMapper.updateEntity(entity, request);

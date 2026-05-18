@@ -1,4 +1,4 @@
-package cl.desafio.fullstack.backend.infrastructure.config;
+package cl.desafio.fullstack.backend.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;

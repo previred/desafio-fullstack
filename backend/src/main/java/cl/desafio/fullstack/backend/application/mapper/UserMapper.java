@@ -1,7 +1,6 @@
 package cl.desafio.fullstack.backend.application.mapper;
 
-import cl.desafio.fullstack.backend.application.dto.CreateUserRequest;
-import cl.desafio.fullstack.backend.application.dto.UpdateUserRequest;
+import cl.desafio.fullstack.backend.application.dto.UserRequest;
 import cl.desafio.fullstack.backend.application.dto.UserResponse;
 import cl.desafio.fullstack.backend.domain.model.UserEntity;
 import org.springframework.lang.NonNull;
@@ -11,7 +10,7 @@ public final class UserMapper {
     private UserMapper() {
     }
 
-    public static @NonNull UserEntity toEntity(@NonNull CreateUserRequest request) {
+    public static @NonNull UserEntity toEntity(@NonNull UserRequest request) {
         UserEntity entity = new UserEntity();
         entity.setNombres(request.nombres());
         entity.setApellidos(request.apellidos());
@@ -23,7 +22,7 @@ public final class UserMapper {
         return entity;
     }
 
-    public static void updateEntity(@NonNull UserEntity entity, @NonNull UpdateUserRequest request) {
+    public static void updateEntity(@NonNull UserEntity entity, @NonNull UserRequest request) {
         entity.setNombres(request.nombres());
         entity.setApellidos(request.apellidos());
         entity.setRut(request.rut());
