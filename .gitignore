@@ -32,6 +32,10 @@ Thumbs.db
 # Backend (Spring Boot / Maven)
 backend/target/
 backend/.mvn/
+backend/.classpath
+backend/.settings
+backend/.factorypath
+backend/.project
 
 # Frontend (Node / Vite)
 frontend/node_modules/
