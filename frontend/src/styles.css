@@ -1,0 +1,132 @@
+:root {
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  color: #14213d;
+  background: radial-gradient(circle at top, #ffe8cc 0%, #f7f9fc 45%, #e8f4ea 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero {
+  background: linear-gradient(120deg, #003049, #2a9d8f);
+  color: #fff;
+  border-radius: 18px;
+  padding: 1.4rem;
+  box-shadow: 0 10px 24px rgba(0, 48, 73, 0.2);
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+}
+
+.hero p {
+  margin: 0.3rem 0 0;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #d8e2dc;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 8px 18px rgba(20, 33, 61, 0.08);
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+input {
+  width: 100%;
+  padding: 0.62rem;
+  border-radius: 10px;
+  border: 1px solid #b9c7cf;
+}
+
+input:focus {
+  outline: 2px solid #2a9d8f;
+  border-color: transparent;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  background: #1f6f8b;
+  color: #fff;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.ghost {
+  background: #6c757d;
+}
+
+button.danger {
+  background: #c44536;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #d9e2ec;
+}
+
+th {
+  background: #edf6f9;
+}
+
+.ok {
+  color: #0c7c59;
+  font-weight: 700;
+}
+
+.error {
+  color: #b00020;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    padding: 0.8rem;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}

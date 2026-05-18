@@ -1,0 +1,179 @@
+openapi: 3.0.3
+info:
+  title: API de Usuarios
+  version: 1.0.0
+  description: API REST para mantenedor de usuarios.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/users:
+    get:
+      summary: Listar usuarios
+      operationId: listUsers
+      tags: [Users]
+      responses:
+        '200':
+          description: Lista de usuarios
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/User'
+    post:
+      summary: Crear usuario
+      operationId: createUser
+      tags: [Users]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '201':
+          description: Usuario creado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Error de validacion
+        '409':
+          description: Rut o correo ya existe
+  /api/users/{id}:
+    get:
+      summary: Obtener usuario por ID
+      operationId: getUserById
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: Usuario no encontrado
+    put:
+      summary: Actualizar usuario
+      operationId: updateUser
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+      responses:
+        '200':
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Error de validacion
+        '404':
+          description: Usuario no encontrado
+        '409':
+          description: Rut o correo ya existe
+    delete:
+      summary: Eliminar usuario
+      operationId: deleteUser
+      tags: [Users]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Usuario eliminado
+        '404':
+          description: Usuario no encontrado
+components:
+  schemas:
+    User:
+      type: object
+      required:
+        - id
+        - nombres
+        - apellidos
+        - rut
+        - dv
+        - fechaNacimiento
+        - correoElectronico
+        - contrasena
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombres:
+          type: string
+        apellidos:
+          type: string
+        rut:
+          type: integer
+          format: int64
+        dv:
+          type: string
+          maxLength: 1
+        fechaNacimiento:
+          type: string
+          format: date
+        correoElectronico:
+          type: string
+          format: email
+        contrasena:
+          type: string
+          minLength: 6
+    CreateUserRequest:
+      type: object
+      required:
+        - nombres
+        - apellidos
+        - rut
+        - dv
+        - fechaNacimiento
+        - correoElectronico
+        - contrasena
+      properties:
+        nombres:
+          type: string
+        apellidos:
+          type: string
+        rut:
+          type: integer
+          format: int64
+        dv:
+          type: string
+          maxLength: 1
+        fechaNacimiento:
+          type: string
+          format: date
+        correoElectronico:
+          type: string
+          format: email
+        contrasena:
+          type: string
+          minLength: 6
+    UpdateUserRequest:
+      allOf:
+        - $ref: '#/components/schemas/CreateUserRequest'

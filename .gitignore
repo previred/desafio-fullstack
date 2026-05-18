@@ -22,3 +22,25 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Monorepo common
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+
+# Backend (Spring Boot / Maven)
+backend/target/
+backend/.mvn/
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+frontend/*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
