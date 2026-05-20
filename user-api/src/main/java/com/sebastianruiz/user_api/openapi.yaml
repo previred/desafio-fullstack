@@ -1,0 +1,266 @@
+openapi: 3.0.3
+info:
+  title: User API
+  description: API RESTful para el mantenedor de usuarios
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Servidor local
+
+tags:
+  - name: Users
+    description: Operaciones CRUD para usuarios
+
+paths:
+  /users:
+    get:
+      tags: [Users]
+      summary: Obtener todos los usuarios
+      operationId: getAllUsers
+      responses:
+        "200":
+          description: Lista de usuarios
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseList"
+    post:
+      tags: [Users]
+      summary: Crear un nuevo usuario
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRequest"
+      responses:
+        "201":
+          description: Usuario creado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseUser"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+
+  /users/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+    get:
+      tags: [Users]
+      summary: Obtener usuario por ID
+      operationId: getUserById
+      responses:
+        "200":
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseUser"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+    put:
+      tags: [Users]
+      summary: Actualizar usuario
+      operationId: updateUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserRequest"
+      responses:
+        "200":
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseUser"
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "409":
+          $ref: "#/components/responses/ConflictError"
+    delete:
+      tags: [Users]
+      summary: Eliminar usuario
+      operationId: deleteUser
+      responses:
+        "200":
+          description: Usuario eliminado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiResponseEmpty"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+
+components:
+  schemas:
+    UserRequest:
+      type: object
+      required:
+        - nombres
+        - apellidos
+        - rut
+        - dv
+        - fechaNacimiento
+        - correoElectronico
+        - contrasena
+      properties:
+        nombres:
+          type: string
+          example: "Sebastián Antonio"
+        apellidos:
+          type: string
+          example: "Ruiz Bustos"
+        rut:
+          type: integer
+          format: int64
+          example: 12345678
+        dv:
+          type: string
+          minLength: 1
+          maxLength: 1
+          example: "9"
+        fechaNacimiento:
+          type: string
+          format: date
+          example: "2002-06-12"
+        correoElectronico:
+          type: string
+          format: email
+          example: "sebaruizinsuco@gmail.com"
+        contrasena:
+          type: string
+          minLength: 8
+          example: "123456789"
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        nombres:
+          type: string
+        apellidos:
+          type: string
+        rut:
+          type: integer
+          format: int64
+        dv:
+          type: string
+        fechaNacimiento:
+          type: string
+          format: date
+        correoElectronico:
+          type: string
+
+    ApiResponseUser:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Usuario encontrado"
+        code:
+          type: integer
+          example: 200
+        data:
+          $ref: "#/components/schemas/UserResponse"
+
+    ApiResponseList:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Usuarios listados exitosamente"
+        code:
+          type: integer
+          example: 200
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/UserResponse"
+
+    ApiResponseEmpty:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "success"
+        message:
+          type: string
+          example: "Usuario eliminado exitosamente"
+        code:
+          type: integer
+          example: 200
+
+    ApiResponseError:
+      type: object
+      properties:
+        status:
+          type: string
+          example: "error"
+        message:
+          type: string
+        code:
+          type: integer
+
+  responses:
+    NotFoundError:
+      description: Recurso no encontrado
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiResponseError"
+          example:
+            status: "error"
+            message: "Usuario no encontrado con ID: 1"
+            code: 404
+    ConflictError:
+      description: Conflicto con recurso existente
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ApiResponseError"
+          example:
+            status: "error"
+            message: "Ya existe un usuario con el RUT: 12345678"
+            code: 409
+    ValidationError:
+      description: Error de validación
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              status:
+                type: string
+                example: "error"
+              message:
+                type: string
+                example: "Error de validación"
+              code:
+                type: integer
+                example: 400
+              data:
+                type: object
+                additionalProperties:
+                  type: string

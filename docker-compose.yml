@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./user-api
+    container_name: user-api
+    ports:
+      - "8080:8080"
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ./user-frontend
+    container_name: user-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
